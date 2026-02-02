@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Биздин 5 Квартира</title>
+    <style>
+        body { font-family: sans-serif; background: #f4f4f4; padding: 20px; }
+        .apartment-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            transition: 0.3s;
+        }
+        .card:hover { transform: scale(1.03); }
+        .card img {
+            width: 100%;
+            height: 250px; /* Сүрөттүн бою */
+            object-fit: cover; /* Сүрөттү туура жайгаштырат */
+        }
+        .card-content { padding: 15px; text-align: center; }
+        .price { color: #2ecc71; font-size: 22px; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <h1 style="text-align: center; color: #2c3e50;">Тандалган 5 Квартира</h1>
+
+    <div class="apartment-grid">
+        {% for flat in apartments %}
+            <div class="card">
+                {% if flat.main_image %}
+                    <img src="{{ flat.main_image.url }}" alt="Apartment Image">
+                {% else %}
+                    <div style="height: 250px; background: #ccc; display: flex; align-items: center; justify-content: center;">Сүрөт жок</div>
+                {% endif %}
+
+                <div class="card-content">
+                    <h2>{{ flat.title }}</h2>
+                    <p class="price">{{ flat.price }} $</p>
+                    <p style="color: #7f8c8d;">📍 {{ flat.address }}</p>
+                </div>
+            </div>
+        {% empty %}
+            <p style="text-align: center;">Азырынча маалымат жок. Админкадан 5 квартира кошуңуз.</p>
+        {% endfor %}
+    </div>
+    <img src="{{ flat.main_image.url }}" style="width: 300px; height: 200px; object-fit: cover;">
+</body>
+</html>
